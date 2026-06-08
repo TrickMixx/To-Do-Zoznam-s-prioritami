@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zenith Tasking · To-Do App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap%22 rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app">
+    <div class="body">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="brand">
+          <h1>Zenith Tasking</h1>
+          <p>Sústreďte sa na podstatné</p>
+        </div>
+ 
+        <nav class="nav" id="nav">
+          <button class="nav-item active" data-view="inbox">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+            <span>Inbox</span><span class="nav-count" data-count="inbox"></span>
+          </button>
+          <button class="nav-item" data-view="dnes">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span>Dnes</span><span class="nav-count" data-count="dnes"></span>
+          </button>
+          <button class="nav-item" data-view="nadchadzajuce">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+            <span>Nadchádzajúce</span><span class="nav-count" data-count="nadchadzajuce"></span>
+          </button>
+          <button class="nav-item" data-view="dokoncene">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            <span>Dokončené</span><span class="nav-count" data-count="dokoncene"></span>
+          </button>
+        </nav>
+ 
+        <div class="sidebar-spacer"></div>
+ 
+        <button class="btn-new" id="btnNew">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          Nová úloha
+        </button>
+      </aside>
+ 
+      <!-- Main -->
+      <main class="main">
+        <div class="main-head">
+          <div>
+            <h2 id="viewTitle">Moje úlohy</h2>
+            <p id="viewSub">Zostáva 0 úloh</p>
+          </div>
+          <div class="filters" id="filters">
+            <button class="filter-pill active" data-filter="all">Všetky</button>
+            <button class="filter-pill" data-filter="active">Aktívne</button>
+            <button class="filter-pill" data-filter="done">Dokončené</button>
+          </div>
+        </div>
+ 
+        <!-- Add row -->
+        <div class="add-row">
+          <span class="ghost-check"></span>
+          <input type="text" id="taskInput" placeholder="Čo treba urobiť?" autocomplete="off" maxlength="160">
+ 
+          <button class="date-pill" id="datePill" type="button" title="Pridať dátum">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span id="dateLabel">Dátum</span>
+          </button>
+          <input type="date" id="dateNative">
+ 
+          <div class="prio" id="prio">
+            <button class="prio-trigger" id="prioTrigger" type="button">
+              <span class="dot" id="prioDot"></span>
+              <span id="prioLabel">Stredná</span>
+              <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="prio-menu" id="prioMenu">
+              <button class="prio-opt" data-p="low"><span class="dot" style="background:var(--p-low)"></span>Nízka<svg class="tick" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+              <button class="prio-opt sel" data-p="med"><span class="dot" style="background:var(--p-med)"></span>Stredná<svg class="tick" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+              <button class="prio-opt" data-p="high"><span class="dot" style="background:var(--p-high)"></span>Vysoká<svg class="tick" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+            </div>
+          </div>
+ 
+          <button class="btn-add" id="btnAdd">Pridať</button>
+        </div>
+ 
+        <!-- List -->
+        <div class="list-wrap" id="listWrap"></div>
+ 
+        <!-- Footer -->
+        <div class="footer">
+          <button class="clear-done" id="clearDone">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg>
+            Vymazať hotové
+          </button>
+          <span class="version">Zenith Tasking v1.0</span>
+        </div>
+      </main>
+    </div>
+  </div>
+<script src="assets/js/script.js"></script>
+</body>
+</html>
